@@ -830,8 +830,26 @@ document.head.insertAdjacentHTML('beforeend','<style>html,body,button,.b{touch-a
 (function(){let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(INM&&n-lt<400)e.preventDefault();lt=n},{passive:false});document.addEventListener('gesturestart',e=>{if(INM)e.preventDefault()})})();
 </script>
 <script>
-/* ===== v16: atalho no celular, cheat "atualizar", zerar ao encerrar liga, assistir jogo fora de casa ===== */
+/* ===== v16: atalho no celular, cheat "atualizar", zerar ao encerrar liga, assistir jogo fora de casa, conta de teste ===== */
 (function(){
+/* ---------- 1) conta de teste: fica só neste aparelho, nunca grava no Firebase ---------- */
+const TID='marcosreis',TPW='130691';
+const isT=(c,i)=>(c=='users'&&i==TID)||!!(me&&me.cpf==TID);
+const tk=(c,i)=>'t16_'+c+'_'+i;
+const _ld=ld,_sv=sv;
+ld=async function(c,i){if(isT(c,i)){try{const v=L.g(tk(c,i));return v?JSON.parse(v):null}catch(e){return null}}return _ld(c,i)};
+sv=async function(c,i,o){if(isT(c,i)){try{L.s(tk(c,i),JSON.stringify(o))}catch(e){msg('Não foi possível salvar')}return}return _sv(c,i,o)};
+const _login=login;
+login=async function(){const id=(($('#lc2')||{}).value||'').trim().toLowerCase().replace(/\s+/g,''),pw=($('#lp')||{}).value;
+if(id==TID&&pw==TPW){let u=await ld('users',TID);if(!u||!u.club||!Array.isArray(u.lgs)){u={cpf:TID,name:'Marcosreis',email:'',h:'teste-local',club:{n:'Teste FC',c1:'#1f6b3f',c2:'#f2c230',p:1,s:'★',f:0},lgs:[]};await sv('users',TID,u)}me=u;L.s('cpf',TID);return boot()}
+return _login()};
+const _reg=reg;
+reg=async function(){const id=(($('#cpf')||{}).value||'').trim().toLowerCase().replace(/\s+/g,'');if(id==TID)return msg('Esse login já existe');return _reg()};
+const _delOK=delOK;
+delOK=async function(id){if(!(me&&me.cpf==TID))return _delOK(id);$('#dl')&&$('#dl').remove();me.lgs=(me.lgs||[]).filter(x=>x!=id);await sv('users',me.cpf,me);try{localStorage.removeItem(tk('leagues',id))}catch(e){}msg('Liga apagada');home()};
+const _delClub=delClub;
+delClub=async function(){if(!(me&&me.cpf==TID))return _delClub();if(DELQ!=='club'){DELQ='club';return msg('Clique em Deletar meu clube de novo para confirmar')}DELQ=null;try{localStorage.removeItem(tk('users',TID))}catch(e){}$('#op')&&$('#op').remove();out()};
+if(typeof fbPoll=='function'){const _poll=fbPoll;fbPoll=async function(){if(me&&me.cpf==TID)return;return _poll()}}
 
 /* ---------- 2) liga encerrada: zera classificação e artilharia ---------- */
 const zero=l=>{if(!l||l.st!='done')return;l.m.forEach(c=>{c.st=nst();c.sq.forEach(p=>{p.g=0;p.sg=0;p.gs=0})});l.snap=l.m.map(c=>({...c.st}))};
