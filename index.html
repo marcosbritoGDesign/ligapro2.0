@@ -101,7 +101,7 @@ function out(){L.s('cpf','');me=null;clearInterval(mt?.iv);clearInterval(mt?.pi)
 const hdr=()=>$('#u').innerHTML=me?`<span>${E(me.name)}</span><button class="b s" style="color:#fff;border-color:#fff8" onclick=out()>Sair</button>`:'';
 /* ---------- início e ligas ---------- */
 async function home(){clearInterval(mt?.iv);clearInterval(mt?.pi);lg=null;history.replaceState(null,'','#');const ls=(await Promise.all((me.lgs||[]).map(i=>ld('leagues',i)))).filter(Boolean);
-$('#v').innerHTML=`<div class=hero>${shield(me.club,56)}<div><h1>${E(me.club.n)}</h1><span class=mu>Gerencie o elenco por cinco temporadas</span></div></div>
+$('#v').innerHTML=`<div class=hero>${shield(me.club,56)}<div><h1>${E(me.club.n)}</h1><span class=mu>Gerencie o seu clube</span></div></div>
 <div class=g2><div class=card><h2>Criar liga</h2><label>Nome da liga<input id=ln></label><label>Número de clubes<select id=lz>${[8,10,12,14,16,18,20].map(n=>`<option>${n}`).join('')}</select></label><label>Temporadas<select id=lt><option>1<option>2<option selected>3<option>4<option>5<option>6<option>7<option>8<option>9<option>10</select></label><label>Duração de cada rodada (horas)<select id=lh><option>12<option selected>24</select></label><p class=mu>Um jogo por semana, aos domingos, a partir de 14 de janeiro de 2026.</p><button class=b onclick=newL()>Criar liga</button></div>
 <div class=card><h2>Entrar em uma liga</h2><label>Código da liga (7 dígitos)<input id=lk inputmode=numeric></label><button class=b onclick=joinIn()>Entrar</button></div></div>
 <h2>Minhas ligas</h2>${ls.length?ls.map(l=>`<div class="card row"><b>${E(l.nm)}</b><span class=mu>${l.st=='open'?`Aguardando ${l.m.length}/${l.sz} clubes`:l.st=='run'?`Temporada ${l.season} de ${l.ns||5}, rodada ${l.r+1}`:'Encerrada'}</span><button class=b onclick="openL('${l.id}')">Abrir</button>${canDel(l)?`<button class='b s' onclick="delL('${l.id}')">Apagar liga</button>`:''}</div>`).join(''):'<p class=mu>Você ainda não participa de nenhuma liga.</p>'}`}
@@ -1074,7 +1074,7 @@ const _gm12=genMk;genMk=function(c){_gm12(c);try{c.mkt.forEach(p=>{if(p.cl)p.c=R
 const _tm12=TB.mercado;TB.mercado=function(){try{ordMk(mine())}catch(e){}return _tm12()};
 
 /* ---------- 8) painel do administrador: abre qualquer liga sem assumir time, com os cheats ---------- */
-const ADMK=['ligaoff','atualizar','resetar100','timeedit100','resetacc100','rico100','rico500','rico1000','pobre100','pobre500','pobre1000'];
+const ADMK=['ligaoff','editranking','atualizar','resetar100','timeedit100','resetacc100','rico100','rico500','rico1000','pobre100','pobre500','pobre1000'];
 const fresh=async()=>{try{const n=await ld('leagues',lg.id);if(n)lg=n}catch(e){}return lg};
 /* o administrador nunca faz a IA jogar nem fecha rodada ao abrir uma liga */
 const _adv9=adv;adv=function(l){if(isAdm())return 0;return _adv9(l)};
@@ -1114,6 +1114,7 @@ if(!ADMK.includes(k))return msg('Código inválido');
 await fresh();
 const t=lg.m[idx];if(!t)return msg('Time não encontrado');
 if(k=='ligaoff'){clear();return lo16Open()}
+if(k=='editranking'){clear();return er16Open()}
 if(k=='atualizar'){clear();return window.upd16Open()}
 if(k=='resetar100'){clear();return rb16Open()}
 if(k=='timeedit100'){clear();return te16Open(idx)}
@@ -1144,20 +1145,45 @@ await sl();msg('Rodada resetada. Tabelas atualizadas.');lview()};
 /* ligaoff: preenche com resultados automáticos todas as rodadas que faltam, até a liga terminar */
 function lo16Open(){
 if(lg.st!='run')return msg('A liga não está em andamento');
-modal('lo16',`<div class=card style='max-width:460px;width:100%'><h2>Terminar a liga</h2><p>Liga <b>${E(lg.nm)}</b>, temporada ${lg.season} de ${lg.ns||5}, rodada ${lg.r+1}.</p><p>Todas as rodadas que faltam serão jogadas com resultados automáticos, de todos os times (inclusive dos jogadores), até a liga terminar. Não dá para desfazer.</p><p><button class=b onclick=lo16Do()>Confirmar</button><button class='b s' onclick="$('#lo16').remove()">Cancelar</button></p></div>`)}
+modal('lo16',`<div class=card style='max-width:460px;width:100%'><h2>Terminar a temporada</h2><p>Liga <b>${E(lg.nm)}</b>, temporada ${lg.season} de ${lg.ns||5}, rodada ${lg.r+1}.</p><p>As rodadas que faltam da temporada ${lg.season} serão jogadas com resultados automáticos, de todos os times (inclusive dos jogadores), até a temporada terminar. Não dá para desfazer.</p><p><button class=b onclick=lo16Do()>Confirmar</button><button class='b s' onclick="$('#lo16').remove()">Cancelar</button></p></div>`)}
 window.lo16Do=async function(){
 if(!isAdm()||!lg)return;
 $('#lo16')&&$('#lo16').remove();
 const l=await fresh();if(!l||l.st!='run')return msg('A liga não está em andamento');
-msg('Simulando a liga…');
-let n=0;
-while(l.st=='run'&&n<2000){
+msg('Simulando a temporada…');
+let n=0;const s0=l.season;
+while(l.st=='run'&&l.season==s0&&n<2000){
 l.fx.filter(f=>(f.r==l.r||f.r==l.r+1)&&!f.d).forEach(f=>quick(l,f));
 endRound(l);n++;
 if(n%6==0)await new Promise(r=>setTimeout(r,0))}
 l.rs=Date.now();l.admRb=Date.now();
-try{l.m.forEach(c=>c.cpf&&note(c,'O administrador terminou a liga com resultados automáticos.'))}catch(e){}
-await sl();msg(l.st=='done'?'Liga terminada.':'Simulação interrompida.');lview()};
+try{l.m.forEach(c=>c.cpf&&note(c,'O administrador terminou a temporada com resultados automáticos.'))}catch(e){}
+await sl();msg(l.st=='done'?'Liga terminada.':l.season>s0?'Temporada '+s0+' terminada.':'Simulação interrompida.');lview()};
+
+/* editranking: edita o Rank Geral (títulos, jogos, vitórias, pontos, SG) e a artilharia acumulada */
+window.er16Open=function(){
+if(!isAdm()||!lg||lg.st=='open')return msg('Só o administrador pode usar este cheat');
+$('#op')&&$('#op').remove();
+const ni=(id,v,w)=>`<input type=number step=1 id=${id} value=${v} style='width:${w||38}px;min-width:0;padding:6px 0;font-size:14px;text-align:center'>`;
+const r=lg.m.map((c,i)=>{const s=sst(lg,i);return{i,c,t:c.tb||0,j:(c.tot.j||0)+s.j,v:c.tot.v+s.v,p:c.tot.pts+s.pts,sg:c.tot.sg+s.gp-s.gc}}).sort((a,b)=>b.t-a.t||b.v-a.v||b.p-a.p||b.sg-a.sg);
+const pl=lg.m.flatMap((c,ci)=>c.sq.map(p=>({p,c,ci}))).filter(x=>(x.p.gs||0)>0).sort((a,b)=>b.p.gs-a.p.gs).slice(0,10);
+const opt=lg.m.flatMap((c,ci)=>c.sq.map(p=>`<option value="${ci}:${p.id}">${E(c.club.n)} - ${E(p.n)}`)).join('');
+modal('er16',`<style>#er16 td,#er16 th{padding:3px 2px!important}</style><div class=card style='max-width:640px;width:100%'><div class=row><h2>Editar ranking</h2><button class='b s' onclick="$('#er16').remove()">Fechar</button></div><p class=mu>Rank Geral e artilharia de todas as temporadas. Edite os números e toque em Salvar.</p><div class=sc><table style='width:100%'><tr><th>Clube</th><th>🏆</th><th>J</th><th>V</th><th>Pts</th><th>SG</th></tr>${r.map((x,k)=>`<tr><td style='font-size:12px;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'>${k+1}. ${E(x.c.club.n)}</td><td>${ni('e16_t_'+x.i,x.t,32)}</td><td>${ni('e16_j_'+x.i,x.j)}</td><td>${ni('e16_v_'+x.i,x.v)}</td><td>${ni('e16_p_'+x.i,x.p)}</td><td>${ni('e16_s_'+x.i,x.sg)}</td></tr>`).join('')}</table></div><hr><b>Artilharia acumulada</b><p class=mu>Edite os gols de quem aparece ou escolha outro jogador nas linhas vazias.</p><table style='width:100%'><tr><th>Jogador</th><th>Gols</th></tr>${pl.map(x=>`<tr><td style='font-size:12px'>${E(x.p.n)} <span class=mu>(${E(x.c.club.n)})</span></td><td>${ni('e16_g_'+x.ci+'_'+x.p.id,x.p.gs,46)}</td></tr>`).join('')}${[0,1,2].map(k=>`<tr><td><select id=e16_xs_${k} style='width:100%;font-size:12px'><option value=''>+ outro jogador…${opt}</select></td><td>${ni('e16_xg_'+k,'',46)}</td></tr>`).join('')}</table><p><button class=b onclick=er16Save()>Salvar</button><button class='b s' onclick="$('#er16').remove()">Cancelar</button></p></div>`)};
+window.er16Save=async function(){
+if(!isAdm()||!lg)return;
+const num=id=>{const e=$('#'+id),v=e?String(e.value).trim():'';return v===''?NaN:Math.round(Number(v))};
+const cl=[];
+for(let i=0;i<lg.m.length;i++){const o={i,t:num('e16_t_'+i),j:num('e16_j_'+i),v:num('e16_v_'+i),p:num('e16_p_'+i),s:num('e16_s_'+i)};
+if([o.t,o.j,o.v,o.p,o.s].some(x=>!isFinite(x)))return msg('Preencha todos os campos com números inteiros');
+if([o.t,o.j,o.v,o.p].some(x=>x<0))return msg('Só o SG pode ser negativo');cl.push(o)}
+const art=[];
+for(const el of document.querySelectorAll('#er16 [id^=e16_g_]')){const m=/^e16_g_(\d+)_(.+)$/.exec(el.id),g=num(el.id);if(!m||!isFinite(g)||g<0)return msg('Gols: use números inteiros, 0 ou mais');art.push({ci:+m[1],id:m[2],g})}
+for(let k=0;k<3;k++){const v=($('#e16_xs_'+k)||{}).value,s=String(($('#e16_xg_'+k)||{}).value||'').trim();if(!v&&!s)continue;if(!v||s==='')return msg('Escolha o jogador e informe os gols na linha extra');const g=Math.round(Number(s));if(!isFinite(g)||g<0)return msg('Gols: use números inteiros, 0 ou mais');const [ci,id]=v.split(':');art.push({ci:+ci,id,g})}
+try{const n=await ld('leagues',lg.id);if(n)lg=n}catch(e){}
+const now=Date.now();
+cl.forEach(o=>{const c=lg.m[o.i];if(!c)return;const s=sst(lg,o.i);c.tb=o.t;c.tot.j=o.j-s.j;c.tot.v=o.v-s.v;c.tot.pts=o.p-s.pts;c.tot.sg=o.s-(s.gp-s.gc);c.adm=now});
+art.forEach(o=>{const c=lg.m[o.ci],p=c&&c.sq.find(q=>q.id==o.id);if(!p)return;p.gt=o.g;p.gs=o.g;c.adm=now});
+await sl();$('#er16')&&$('#er16').remove();msg('Ranking atualizado');lview()};
 
 /* timeedit100: edita idade, energia, lesão, contrato e atributos dos jogadores do time escolhido */
 const ATN=['Fin','Arm','Blo','Mar','Res','Ext'];let TE=null;
