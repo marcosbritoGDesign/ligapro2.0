@@ -722,7 +722,7 @@ function resCheck(){if(!lg||!me||!lg.st||lg.st=='open'||!$('#v .tabs')||$('#rs')
 /* ---------- nova liga: elenco acumulado e IAs acompanham ---------- */
 const top15=c=>c.sq.map(p=>p.o).sort((a,b)=>b-a).slice(0,15),avg2=a=>a.reduce((s,x)=>s+x,0)/(a.length||1);
 function aiScale(l){const hs=l.m.filter(c=>c.cpf);if(!hs.some(c=>c.cry))return;const ha=avg2(hs.map(c=>avg2(top15(c))));l.m.filter(c=>!c.cpf).forEach(c=>{const r=ha/avg2(top15(c));if(r>1)c.sq.forEach(p=>{p.at=p.at.map((x,i)=>i<4?clp(x*r):x);p.o=ovr(p);p.val=valOf(p);p.w=Math.round(p.val/50*.54)})})}
-const _am10=addM;addM=(l,cpf,nm,club,bot)=>{_am10(l,cpf,nm,club,bot);const c=l.m[l.m.length-1];if(!bot&&cpf&&me&&cpf==me.cpf&&me.sqs&&me.sqs.length>=18&&!c.cry){c.sq=JSON.parse(JSON.stringify(me.sqs)).map(p=>({...p,e:100,y:0,s:0,i:0,g:0,gt:0,gs:0,sg:0,jg:0,cc:0,jgT:0,ccT:0,pl:0,prop:null,c:p.c>=6?p.c:P([6,7,8,9,10,11,12])}));c.cry=1;c.xi=null;c.xs={}}if(l.st=='run'&&!l.ai10){l.ai10=1;aiScale(l)}};
+const _am10=addM;addM=(l,cpf,nm,club,bot)=>{_am10(l,cpf,nm,club,bot);const c=l.m[l.m.length-1];if(!bot&&cpf&&me&&0&&cpf==me.cpf&&me.sqs&&me.sqs.length>=18&&!c.cry){c.sq=JSON.parse(JSON.stringify(me.sqs)).map(p=>({...p,e:100,y:0,s:0,i:0,g:0,gt:0,gs:0,sg:0,jg:0,cc:0,jgT:0,ccT:0,pl:0,prop:null,c:p.c>=6?p.c:P([6,7,8,9,10,11,12])}));c.cry=1;c.xi=null;c.xs={}}if(l.st=='run'&&!l.ai10){l.ai10=1;aiScale(l)}};
 async function newL(){me=(await ld('users',me.cpf))||me;const nm=$('#ln').value.trim();if(nm.length<3)return msg('Dê um nome à liga');let id;do{id=String(R(1000000,9999999))}while(await ld('leagues',id));const l={id,nm,sz:+$('#lz').value,ns:+$('#lt').value||3,hr:+$('#lh').value,ow:me.cpf,st:'open',season:1,r:0,gr:0,rs:0,m:[],fx:[],hist:[],news:[]};addM(l,me.cpf,me.name,me.club);await sv('leagues',id,l);me.lgs.push(id);await sv('users',me.cpf,me);openL(id)}
 /* ---------- deletar liga e clube ---------- */
 let DELQ=null;const canDel=l=>{if(l.st=='done')return true;const hs=l.m.filter(c=>c.cpf),m2=hs.find(c=>c.cpf==me.cpf),o=hs.filter(c=>c.cpf!=me.cpf&&!c.left);return !o.length||o.every(c=>(c.iaN||0)>=3)||(m2&&(m2.iaN||0)>=3)};
@@ -1056,7 +1056,7 @@ if($('#pvw'))pv()}}catch(e){}};
 window.rk16Open=function(){if(!lg||!me)return;let h='';try{h=TB.geral()}catch(e){h='<div class=card><p class=mu>Não foi possível montar o rank.</p></div>'}
 modal('rk16',`<div style='max-width:640px;width:100%'><div class=card><div class=row><h2>Rank de todas as temporadas</h2><button class='b s' onclick="$('#rk16').remove()">Fechar</button></div><p class=mu>Classificação geral dos clubes e maiores artilheiros somando todas as temporadas.</p></div>${h}</div>`)};
 document.head.insertAdjacentHTML('beforeend','<style>@keyframes rk16bl{0%,100%{opacity:1}50%{opacity:.2}}.rk16bl{animation:rk16bl .9s infinite}</style>');
-const GVER='v2.022';
+const GVER='v2.023';
 if(!L.g('intro16')){const f16=()=>{if(L.g('intro16')){removeEventListener('pointerdown',f16,true);return}if(!SET.on)return;removeEventListener('pointerdown',f16,true);L.s('intro16','1');try{aCh.volume=vol();aCh.onended=()=>{window.IT16=1;THP=1;aTh.currentTime=0};aCh.play().catch(()=>{})}catch(e){}};addEventListener('pointerdown',f16,true)}
 const lvlUp=(p,n)=>{if(!n||!p||!p.at)return;const t=ovr(p)+n;let k=0;while(ovr(p)<t&&k<60){const i=k%4;p.at[i]=clp(p.at[i]+1);k++}p.o=ovr(p);p.val=valOf(p);p.w=Math.round(p.val/50*.54)};
 const _lv10=lview;
