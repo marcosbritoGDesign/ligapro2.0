@@ -168,7 +168,7 @@ function endSeason(l){const tb=table(l,1),w=l.season;l.hist.push({s:w,c:tb[0].i}
 function lineup(c){c.sq.forEach(p=>p.op=0);const N={G:1,Z:4,M:4,A:2},xi=[],bn=[];for(const q in N){const l=c.sq.filter(p=>p.p==q&&av(p)).sort((a,b)=>b.o-a.o);xi.push(...l.slice(0,N[q]));bn.push(...l.slice(N[q],N[q]+1))}const rest=c.sq.filter(p=>av(p)&&!xi.includes(p)&&!bn.includes(p)).sort((a,b)=>b.o-a.o);while(xi.length<11&&rest.length){const p=rest.shift();p.op=1;xi.push(p)}while(bn.length<4&&rest.length)bn.push(rest.shift());return{xi,bn}}
 function mk(l,f){const t=i=>{const c=l.m[i],q=lineup(c),sv=c.sq.filter(p=>p.s>0);c.sq.forEach(p=>{p.my=0;p.h=0});q.xi.forEach(p=>p.pl=1);return{i,c,xi:q.xi,bn:q.bn,st:'a',bh:c.bh||'toq',sub:0,g:0,ca:0,cv:0,sv}};return{f,h:t(f.h),a:t(f.a),t:0,mi:0,log:[],bx:.5,by:.5,tx:.5,ty:.5}}
 function swp(m,t,o,n,why){n.op=n.p!=o.p?1:0;t.xi[t.xi.indexOf(o)]=n;t.bn=t.bn.filter(p=>p!=n);t.sub++;lgm(m,`Troca no ${t.c.club.n}: sai ${o.n}, entra ${n.n}${why?' ('+why+')':''}`)}
-function fin(l,m){const f=m.f,hc=m.h.c;f.d=1;f.hg=m.h.g;f.ag=m.a.g;f.att=f.att||attn(hc);f.rev=f.att*hc.px;hc.cash+=f.rev;for(const[x,y]of[[m.h,m.a],[m.a,m.h]]){const s=x.c.st;s.j++;s.gp+=x.g;s.gc+=y.g;s.ca+=x.ca;s.cv+=x.cv;if(x.g>y.g){s.v++;s.pts+=3}else if(x.g==y.g){s.e++;s.pts++}else s.d++;x.c.fame=Math.max(5,Math.min(100,x.c.fame+(x.g>y.g?(x.g-y.g>=3?.8:.6):x.g==y.g?.4:-.3)));x.sv.forEach(p=>p.s=Math.max(0,p.s-1));x.c.sq.forEach(p=>{if(p.h){p.i=R(1,5);p.h=0}if(p.my==1||p.my==2)p.y++;if(p.my>=2)p.s=1;if(p.y>=3){p.y=0;p.s=1}p.my=0})}}
+function fin(l,m){const f=m.f,hc=m.h.c;f.d=1;f.hg=m.h.g;f.ag=m.a.g;f.att=f.att||attn(hc);f.rev=f.att*hc.px;hc.cash+=f.rev;for(const[x,y]of[[m.h,m.a],[m.a,m.h]]){const s=x.c.st;s.j++;s.gp+=x.g;s.gc+=y.g;s.ca+=x.ca;s.cv+=x.cv;if(x.g>y.g){s.v++;s.pts+=3}else if(x.g==y.g){s.e++;s.pts++}else s.d++;x.c.fame=Math.max(5,Math.min(100,x.c.fame+(x.g>y.g?(x.g-y.g>=3?1.5:1.2):x.g==y.g?.7:-.5)));x.sv.forEach(p=>p.s=Math.max(0,p.s-1));x.c.sq.forEach(p=>{if(p.h){p.i=R(1,5);p.h=0}if(p.my==1||p.my==2)p.y++;if(p.my>=2)p.s=1;if(p.y>=3){p.y=0;p.s=1}p.my=0})}}
 function nar(x,m){if(m!==mt||!mt||!mt.snd||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.replace(/[⚽🟨🟥🩹]/g,'').replace(' x ',' a '));u.lang='pt-BR';u.rate=1.1;speechSynthesis.speak(u)}
 function pk(m,x,y,p){if(Math.random()<.62+(p.at[0]-60)/200){x.g++;p.g++;p.gt++;lgm(m,`⚽ GOL de pênalti! ${p.n} (${x.c.club.n}). ${m.h.g} x ${m.a.g}`);nar('Gol de pênalti, '+p.n,m);m.gol=1;m.tx=x===m.h?.99:.01;m.ty=.5}else{lgm(m,`${p.n} desperdiça o pênalti!`);nar('Perdeu o pênalti!',m)}m.pk=null}
 function pen(m,x,y){lgm(m,`Pênalti para o ${x.c.club.n}!`);nar('Pênalti!',m);m.tx=x===m.h?.9:.1;m.ty=.5;if(x===m.hum){m.pk=x;m.pause=1;return}pk(m,x,y,x.xi.filter(p=>p.p!='G').sort((a,b)=>b.at[0]-a.at[0])[0])}
@@ -205,7 +205,7 @@ TB.jogos=()=>{const n=2*(lg.sz-1),fs=lg.fx.filter(f=>f.r==rv),i=lg.m.indexOf(min
 TB.tab=()=>`<div class=card>${tbl(['#','Clube','P','J','V','E','D','SG'],table(lg).map((t,k)=>[k+1,`<span class=row style="justify-content:flex-start;gap:6px">${shield(t.c.club,18)}${E(t.c.club.n)} <small class=mu>${E(mg(t.c))}</small></span>`,`<b>${t.pts}</b>`,t.j,t.v,t.e,t.d,t.gp-t.gc]))}</div>`;
 TB.geral=()=>`<div class=card><b>Tabela geral do torneio</b> <span class=mu>Soma das temporadas</span>${tbl(['#','Clube','Pts','V','SG','🏆'],lg.m.map(c=>({c,p:c.tot.pts+c.st.pts,v:c.tot.v+c.st.v,sg:c.tot.sg+c.st.gp-c.st.gc})).sort((a,b)=>b.p-a.p||b.v-a.v||b.sg-a.sg).map((x,k)=>[k+1,E(x.c.club.n)+' <small class=mu>'+E(mg(x.c))+'</small>',x.p,x.v,x.sg,x.c.tb]))}</div>`;
 TB.caixa=()=>{const c=mine(),w=c.sq.reduce((s,p)=>s+p.w,0),sp=c.sp.reduce((s,x)=>s+x.v,0);return`<div class=card><b>Caixa: ${money(c.cash)}</b><p class=mu>Fama ${Math.round(c.fame)} de 100. Folha mensal ${money(w)}. Patrocínios ${money(sp)}/mês. Salários e patrocínios entram na virada do mês.</p><label>Preço do ingresso: R$ <b id=pxv>${c.px}</b><input type=range min=15 max=100 value=${c.px} oninput="mine().px=+this.value;$('#pxv').textContent=this.value" onchange=sl()></label><p class=mu>Estádio de 40.000 lugares. Ingresso caro demais para a sua fama afasta torcedores.</p></div>`};
-const spv=k=>Math.round(Math.round((200+k*89)/10)*6e3*.85/1e3)*1e3;
+const spv=k=>Math.round(Math.round((200+k*89)/10)*6e3*.595/1e3)*1e3;
 TB.pat=()=>{const c=mine();return`<div class=card><b>Patrocínio</b><p class=mu>Máximo de 2 patrocinadores e 2 propostas por mês. A fama exigida cresce com o valor.</p><p>Ativos: ${c.sp.map(s=>`${E(s.n)} (${money(s.v)}/mês) <button class="b s" onclick="rmS('${s.n}')">Encerrar</button>`).join(' ')}</p><p>Propostas restantes neste mês: <b>${2-c.tryM}</b></p>${tbl(['Marca','Valor/mês','Fama exigida',''],BR.map((n,k)=>[n,money(spv(k)),Math.ceil(spv(k)/1e4),`<button class=b onclick="tryS(${k})">Propor</button>`]))}</div>`};
 function tryS(k){const c=mine(),v=spv(k);if(c.sp.length>=2)return msg('Você já tem 2 patrocinadores');if(c.tryM>=2)return msg('Sem propostas neste mês');if(c.sp.some(s=>s.n==BR[k]))return msg('Essa marca já patrocina você');c.tryM++;if(c.fame>=v/1e4&&Math.random()<.85){c.sp.push({n:BR[k],v});msg(BR[k]+' aceitou!')}else msg(BR[k]+' recusou');sl();lview()}
 function rmS(n){const c=mine();c.sp=c.sp.filter(s=>s.n!=n);sl();lview()}
@@ -261,7 +261,7 @@ function fg2(k,id,max){const c=mine(),a=c[k],i=a.indexOf(id);if(i>=0)a.splice(i,
 TB.mercado=()=>{const c=mine(),op=winOpen(lg),pl=lg.m.flatMap((x,i)=>x.cpf?[]:x.sq.map(p=>({p,i}))).sort((a,b)=>a.p.id<b.p.id?-1:1),o=(lg.gr*5)%Math.max(1,pl.length),ls=pl.concat(pl).slice(o,o+12);return`<div class=card><b>Janela de contratações ${op?'aberta':'fechada'}</b><p class=mu>Abre a cada 2 rodadas e dura 12 horas. Quem está em clube custa 2,5% a mais por mês de contrato. Caixa: ${money(c.cash)}</p>${op?tbl(['Jogador','Clube','Pos','Idade','Nível','Preço',''],ls.map(x=>[ava2(x.p)+E(x.p.n),E(lg.m[x.i].club.n),x.p.p,x.p.a,x.p.o,money(Math.round(x.p.val*1.3)),`<button class=b onclick="buy(${x.i},'${x.p.id}')">Comprar</button>`]))+'<b>Vender</b>'+tbl(['Jogador','Pos','Nível','Valor (80%)',''],c.sq.map(p=>[E(p.n),p.p,p.o,money(Math.round(p.val*.8)),`<button class='b s' onclick="sell('${p.id}')">Vender</button>`])):''}</div>`};
 function buy(i,id){if(!winOpen(lg))return msg('Janela fechada');const c=mine(),s=lg.m[i],p=s.sq.find(x=>x.id==id);if(!p)return;const pr=Math.round(p.val*1.3);if(c.cash<pr)return msg('Caixa insuficiente');if(c.sq.length>=22)return msg('Elenco cheio (22)');c.cash-=pr;s.cash+=pr;s.sq=s.sq.map(x=>x==p?mkP(p.p,R(52,60),20,36):x);p.c=24;p.e=100;c.sq.push(p);note(c,`Contratou ${p.n} por ${money(pr)}`);sl();lview()}
 function sell(id){const c=mine();if(c.sq.length<=13)return msg('Mínimo de 13 jogadores');const p=c.sq.find(x=>x.id==id);c.cash+=Math.round(p.val*.8);c.sq=c.sq.filter(x=>x!=p);c.tr=c.tr.filter(x=>x!=id);c.inf=c.inf.filter(x=>x!=id);c.fg=c.fg.filter(x=>x!=id);sl();lview()}
-const spr=(c,k)=>{const need=spv(k)/5.1e3;return (q=>q>=1?90:q>=.314?Math.round(70*q)+10:Math.max(5,Math.round(32*Math.pow(q/.314,2.2))))(c.fame/need)};
+const spr=(c,k)=>{const need=spv(k)/3.57e3;return (q=>q>=1?90:q>=.314?Math.round(70*q)+10:Math.max(5,Math.round(32*Math.pow(q/.314,2.2))))(c.fame/need)};
 function resolveS(c){c.pend=c.pend||[];const due=c.pend.filter(x=>x.at<=Date.now());if(!due.length)return 0;c.pend=c.pend.filter(x=>x.at>Date.now());due.forEach(x=>{if(Math.random()*100<x.p){const s={n:BR[x.k],v:spv(x.k)};if(c.sp.length>=2){const j=c.sp[0].v<=c.sp[1].v?0:1;c.sp[j]=s}else c.sp.push(s);note(c,BR[x.k]+' aceitou patrocinar o clube!')}else note(c,BR[x.k]+' recusou a proposta')});return 1}
 function tryS(k){const c=mine();const sx=spx16();if(c.tryM>=2&&!sx)return msg('Sem propostas neste mês');if(c.sp.some(s=>s.n==BR[k])||c.pend.some(x=>x.k==k))return msg('Já em andamento');if(sx)c.sx=spSlot16();else c.tryM++;c.pend.push({k,at:Date.now()+R(1,2)*36e5,p:spr(c,k)});msg(BR[k]+' responde em 1 a 2 horas');sl();lview()}
 TB.pat=()=>{const c=mine();return`<div class=card><b>Patrocínio</b><p class=mu>Você pode ter até 2 patrocinadores, uma vez por mês você pode tentar conseguir novos, clique no botão propor e aguarde. A proposta dura entre 1 e 2 horas ou até virar o mês de novo.<br>Propostas restantes neste mês: ${2-c.tryM}<br>Proposta especial (a cada 6 horas): ${spx16()?1:0}</p><p>Ativos: ${c.sp.map(s=>E(s.n)+' ('+money(s.v)+'/mês)').join(' · ')}</p>${c.pend.length?`<p>Aguardando: ${c.pend.map(x=>E(BR[x.k])+' ('+Math.max(1,Math.ceil((x.at-Date.now())/6e4))+' min)').join(' · ')}</p>`:''}${tbl(['Marca','Valor/mês','Chance',''],BR.map((n,k)=>[n,money(spv(k)),spr(c,k)+'%',`<button class=b onclick="tryS(${k})">Propor</button>`]))}</div>`};
@@ -619,7 +619,7 @@ c.cash-=v;s.cash+=v;s.sq=s.sq.filter(x=>x!=p);['tr','inf','fg','xi'].forEach(k=>
 function buy(id){if(!winOpen(lg))return msg('Janela fechada');const c=mine(),p=c.mkt.find(x=>x.id==id);if(!p)return;if(c.cash<0)return msg('Caixa negativo: o clube não pode comprar jogadores');const pr=Math.round(p.val*(p.cl?1+.025*(p.c||0):1));if(c.cash<pr)return msg('Caixa insuficiente');if(c.sq.length>=26)return msg('Elenco cheio (máximo 26)');let q;if(p.src!=null){const s=lg.m[p.src];if(s.sq.length<=18)return msg('O clube vendedor precisa manter 18 jogadores');q=s.sq.find(x=>x.id==id);if(!q){c.mkt=c.mkt.filter(x=>x!=p);sl();lview();return msg('Esse jogador já foi vendido')}if(q.c>12){c.mkt=c.mkt.filter(x=>x!=p);sl();lview();return msg('Jogador protegido: contrato com mais de 1 ano')}s.cash+=pr;s.sq=s.sq.filter(x=>x!=q);['tr','inf','fg','xi'].forEach(k=>{s[k]=(s[k]||[]).filter(x=>x!=id)});note(s,`${q.n} foi vendido para ${c.club.n} por ${money(pr)}`)}else{q={...p};delete q.cl;delete q.src}c.cash-=pr;c.mkt=c.mkt.filter(x=>x!=p);q.c=q.c>0?q.c:12;c.sq.push(q);note(c,`Contratou ${p.n} por ${money(pr)}`);sl();lview()}
 /* ---------- opções, cabeçalho do clube ---------- */
 function cpv(){$('#cpv').innerHTML=shield({n:'',c1:$('#o1').value,c2:$('#o2').value,p:+$('#op2').value,s:$('#ns').value,f:+$('#of2').value},44)}
-function opts(){const o=lg&&me&&lg.ow==me.cpf,c=lg&&me&&lg.st&&mine();let d=$('#op');if(d)return d.remove();modal('op',`<div class=card style='min-width:270px;max-width:92vw'><h2>Opções</h2><p><button class=b onclick='SET.on=SET.on?0:1;svS();this.textContent=SET.on?"Som ligado":"Som desligado"'>${SET.on?'Som ligado':'Som desligado'}</button></p><label>Volume<input type=range min=0 max=100 value=${Math.round(SET.vol*100)} oninput='SET.vol=this.value/100;svS()'></label>${o?`<label>Duração de cada rodada (horas)<select onchange='setHr(this.value)'>${[12,24].map(h=>`<option ${(lg.hrN||lg.hr||24)==h?'selected':''}>${h}`).join('')}</select></label><p class=mu>A mudança vale a partir da próxima rodada.</p>`:''}${c?`<hr><b>Mudar o clube</b><p class=mu>Custa R$ 100 mil do caixa e vale em todas as suas ligas.</p><label>Nome (até 15 letras)<input id=nn maxlength=15 value='${E(c.club.n)}'></label><div class=row><label>Formato<select id=of2 onchange=cpv()>${['Clássico','Redondo','Quadrado','Ponta','Hexagonal','Inglês','Brasão','Losango','Arredondado','Vitória'].map((n,i)=>`<option value=${i} ${(c.club.f||0)==i?'selected':''}>${n}`).join('')}</select></label><label>Padrão<select id=op2 onchange=cpv()>${['Liso','Listras','Faixa','Metade','Horizontais','Diagonais'].map((n,i)=>`<option value=${i} ${(c.club.p||0)==i?'selected':''}>${n}`).join('')}</select></label></div><div class=row><label>Símbolo<select id=ns onchange=cpv()>${SY.map(s=>`<option ${s==c.club.s?'selected':''}>${s}`).join('')}</select></label><label>Cor 1<input type=color id=o1 value=${c.club.c1} oninput=cpv()></label><label>Cor 2<input type=color id=o2 value=${c.club.c2} oninput=cpv()></label><span id=cpv>${shield(c.club,44)}</span></div><button class=b onclick=chClub()>Pagar R$ 100 mil e mudar</button>`:''}<p><button class='b s' onclick="$('#op').remove()">Fechar</button></p></div>`)}
+function opts(){const o=lg&&me&&lg.ow==me.cpf,c=lg&&me&&lg.st&&mine();let d=$('#op');if(d)return d.remove();modal('op',`<div class=card style='min-width:270px;max-width:92vw'><h2>Opções</h2><p><button class=b onclick='SET.on=SET.on?0:1;svS();this.textContent=SET.on?"Som ligado":"Som desligado"'>${SET.on?'Som ligado':'Som desligado'}</button></p><label>Volume<input type=range min=0 max=100 value=${Math.round(SET.vol*100)} oninput='SET.vol=this.value/100;svS()'></label>${o?`<label>Duração de cada rodada (horas)<select onchange='setHr(this.value)'>${[12,24].map(h=>`<option ${(lg.hrN||lg.hr||24)==h?'selected':''}>${h}`).join('')}</select></label><p class=mu>A mudança vale a partir da próxima rodada.</p>`:''}${c?`<hr><b>Mudar o clube</b><p class=mu>Custa R$ 100 mil do caixa de cada liga em que você joga e vale em todas elas.</p><label>Nome (até 15 letras)<input id=nn maxlength=15 value='${E(c.club.n)}'></label><div class=row><label>Formato<select id=of2 onchange=cpv()>${['Clássico','Redondo','Quadrado','Ponta','Hexagonal','Inglês','Brasão','Losango','Arredondado','Vitória'].map((n,i)=>`<option value=${i} ${(c.club.f||0)==i?'selected':''}>${n}`).join('')}</select></label><label>Padrão<select id=op2 onchange=cpv()>${['Liso','Listras','Faixa','Metade','Horizontais','Diagonais'].map((n,i)=>`<option value=${i} ${(c.club.p||0)==i?'selected':''}>${n}`).join('')}</select></label></div><div class=row><label>Símbolo<select id=ns onchange=cpv()>${SY.map(s=>`<option ${s==c.club.s?'selected':''}>${s}`).join('')}</select></label><label>Cor 1<input type=color id=o1 value=${c.club.c1} oninput=cpv()></label><label>Cor 2<input type=color id=o2 value=${c.club.c2} oninput=cpv()></label><span id=cpv>${shield(c.club,44)}</span></div><button class=b onclick=chClub()>Pagar R$ 100 mil e mudar</button>`:''}<p><button class='b s' onclick="$('#op').remove()">Fechar</button></p></div>`)}
 async function chClub(){const c=mine();if(!c)return;const n=$('#nn').value.trim();if(n.length<3)return msg('Nome muito curto');if(c.cash<1e5)return msg('Caixa insuficiente (R$ 100 mil)');const cl={n:n.slice(0,15),c1:$('#o1').value,c2:$('#o2').value,p:+$('#op2').value,s:$('#ns').value,f:+$('#of2').value,c3:($('#o3')||{value:'#ffffff'}).value};c.cash-=1e5;c.club=cl;me.club={...cl};await sv('users',me.cpf,me);for(const id of me.lgs){if(id==lg.id)continue;const l=await ld('leagues',id);if(!l)continue;const m=l.m.find(x=>x.cpf==me.cpf);if(m){m.club={...cl};await sv('leagues',id,l)}}await sl();$('#op').remove();msg('Clube atualizado em todas as ligas');lview()}
 const _lv8=lview;lview=()=>{_lv8();if(lg&&lg.st&&lg.st!='open'){const c=mine(),r=$('#v .row');if(c&&r&&r.children[0]&&!$('#cb')){const q=teamAD(c);r.children[0].insertAdjacentHTML('afterend',`<span id=cb style='display:flex;align-items:center;gap:6px'>${shield(c.club,26)}<b>${E(c.club.n)}</b></span>`)}}};
 
@@ -699,7 +699,7 @@ function resCheck(){if(!lg||!me||!lg.st||lg.st=='open'||!$('#v .tabs')||$('#rs')
 const _lv9=lview;lview=()=>{_lv9();resCheck()};
 /* ---------- criar liga, opções ---------- */
 async function newL(){const nm=$('#ln').value.trim();if(nm.length<3)return msg('Dê um nome à liga');let id;do{id=String(R(1000000,9999999))}while(await ld('leagues',id));const l={id,nm,sz:+$('#lz').value,ns:+$('#lt').value||3,hr:+$('#lh').value,ow:me.cpf,st:'open',season:1,r:0,gr:0,rs:0,m:[],fx:[],hist:[],news:[]};addM(l,me.cpf,me.name,me.club);await sv('leagues',id,l);me.lgs.push(id);await sv('users',me.cpf,me);openL(id)}
-function opts(){const o=lg&&me&&lg.ow==me.cpf,c=lg&&me&&lg.st&&mine();let d=$('#op');if(d)return d.remove();modal('op',`<div class=card style='min-width:270px;max-width:92vw'><h2>Opções</h2><p><button class=b onclick='SET.on=SET.on?0:1;svS();this.textContent=SET.on?"Som ligado":"Som desligado"'>${SET.on?'Som ligado':'Som desligado'}</button></p><label>Volume<input type=range min=0 max=100 value=${Math.round(SET.vol*100)} oninput='SET.vol=this.value/100;svS()'></label>${o?`<label>Duração de cada rodada (horas)<select onchange='setHr(this.value)'>${[12,24].map(h=>`<option ${(lg.hrN||lg.hr||24)==h?'selected':''}>${h}`).join('')}</select></label><p class=mu>A mudança vale a partir da próxima rodada.</p>`:''}${c?`<hr><b>Mudar o clube</b><p class=mu>Custa R$ 100 mil do caixa e vale em todas as suas ligas.</p><label>Nome (até 15 letras)<input id=nn maxlength=15 value='${E(c.club.n)}'></label><div class=row><label>Formato<select id=of2 onchange=cpv()>${['Clássico','Redondo','Quadrado','Ponta','Hexagonal','Inglês','Brasão','Losango','Arredondado'].map((n,i)=>`<option value=${i} ${(c.club.f||0)==i?'selected':''}>${n}`).join('')}<option value=10 ${(c.club.f||0)==10?'selected':''}>Brasão 2</select></label><label>Padrão<select id=op2 onchange=cpv()>${['Liso','Listras','Faixa','Metade','Horizontais','Diagonais','Lista horizontal','Metade 2'].map((n,i)=>`<option value=${i} ${(c.club.p||0)==i?'selected':''}>${n}`).join('')}</select></label></div>${spick('ns',c.club.s,'cpv')}${cpick('o1','Cor 1',c.club.c1)}${cpick('o2','Cor 2',c.club.c2)}${cpick('o3','Cor 3',c.club.c3||'#ffffff')}<p id=cpv>${shield(c.club,44)}</p><button class=b onclick=chClub()>Pagar R$ 100 mil e mudar</button>`:''}<p><button class='b s' onclick="$('#op').remove()">Fechar</button></p></div>`)}
+function opts(){const o=lg&&me&&lg.ow==me.cpf,c=lg&&me&&lg.st&&mine();let d=$('#op');if(d)return d.remove();modal('op',`<div class=card style='min-width:270px;max-width:92vw'><h2>Opções</h2><p><button class=b onclick='SET.on=SET.on?0:1;svS();this.textContent=SET.on?"Som ligado":"Som desligado"'>${SET.on?'Som ligado':'Som desligado'}</button></p><label>Volume<input type=range min=0 max=100 value=${Math.round(SET.vol*100)} oninput='SET.vol=this.value/100;svS()'></label>${o?`<label>Duração de cada rodada (horas)<select onchange='setHr(this.value)'>${[12,24].map(h=>`<option ${(lg.hrN||lg.hr||24)==h?'selected':''}>${h}`).join('')}</select></label><p class=mu>A mudança vale a partir da próxima rodada.</p>`:''}${c?`<hr><b>Mudar o clube</b><p class=mu>Custa R$ 100 mil do caixa de cada liga em que você joga e vale em todas elas.</p><label>Nome (até 15 letras)<input id=nn maxlength=15 value='${E(c.club.n)}'></label><div class=row><label>Formato<select id=of2 onchange=cpv()>${['Clássico','Redondo','Quadrado','Ponta','Hexagonal','Inglês','Brasão','Losango','Arredondado'].map((n,i)=>`<option value=${i} ${(c.club.f||0)==i?'selected':''}>${n}`).join('')}<option value=10 ${(c.club.f||0)==10?'selected':''}>Brasão 2</select></label><label>Padrão<select id=op2 onchange=cpv()>${['Liso','Listras','Faixa','Metade','Horizontais','Diagonais','Lista horizontal','Metade 2'].map((n,i)=>`<option value=${i} ${(c.club.p||0)==i?'selected':''}>${n}`).join('')}</select></label></div>${spick('ns',c.club.s,'cpv')}${cpick('o1','Cor 1',c.club.c1)}${cpick('o2','Cor 2',c.club.c2)}${cpick('o3','Cor 3',c.club.c3||'#ffffff')}<p id=cpv>${shield(c.club,44)}</p><button class=b onclick=chClub()>Pagar R$ 100 mil e mudar</button>`:''}<p><button class='b s' onclick="$('#op').remove()">Fechar</button></p></div>`)}
 
 /* ===== v10 ===== */
 document.head.insertAdjacentHTML('beforeend','<style>#clk{min-width:118px;text-align:center;font-variant-numeric:tabular-nums;display:inline-block}#t{z-index:99}.fxt td.tc{text-overflow:clip;padding:6px 2px}</style>');
@@ -994,7 +994,6 @@ setInterval(async()=>{try{if(!me||!lg||lg.md!='t'||lg.st!='run'||INM||Date.now()
 const norm=v=>String(v||'').trim().toLowerCase().replace(/\s+/g,''),okMail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const _auth=auth;
 auth=function(){_auth();try{
-const p2=$('#pw2');if(p2&&p2.closest('label'))p2.closest('label').remove();
 const pw=$('#pw');if(pw&&pw.closest('label')&&!$('#em16'))pw.closest('label').insertAdjacentHTML('beforebegin','<label>E-mail (para recuperar a senha)<input id=em16 type=email autocomplete=email autocapitalize=none></label>');
 const lb=document.querySelector('#v button[onclick="login()"]');if(lb&&!$('#fp16b'))lb.insertAdjacentHTML('afterend',"<button id=fp16b type=button class='b s' onclick=fp16Open()>Não sei minha senha</button>")}catch(e){}};
 reg=async function(){fsc2();
@@ -1004,6 +1003,7 @@ if(id.length<3)return msg('Login muito curto (mínimo 3 caracteres)');
 if(!/^[a-z0-9]+$/.test(id))return msg('Para o login não use nenhum caractere especial @#.-_ apenas letras e numeros');
 if(!okMail(em))return msg('Email incorreto');
 if(pw.length<6)return msg('A senha precisa de 6 caracteres ou mais');
+if(pw!==(($('#pw2')||{}).value||''))return msg('As senhas não conferem');
 if(club.n.length<3)return msg('Dê um nome ao clube');
 if(await ld('users',id))return msg('Esse login já existe');
 me={cpf:id,name:id.charAt(0).toUpperCase()+id.slice(1),email:em,h:await hs(id+pw),club,lgs:[]};await sv('users',id,me);L.s('cpf',id);
@@ -1045,11 +1045,18 @@ SH.push('M3 4Q8 1 13 3Q20 .5 27 3Q32 1 37 4V25Q37 37 20 44Q3 37 3 25Z');
 const _cset=cset;cset=function(id,v){if(id=='o3'){const e=$('#o3');if(e)e.value=v;return cpv()}return _cset(id,v)};
 cpv=function(){const g=i=>(($('#'+i)||{}).value);const e=$('#cpv');if(e)e.innerHTML=shield({n:'',c1:g('o1'),c2:g('o2'),c3:g('o3')||'#ffffff',p:+g('op2'),s:g('ns'),f:+g('of2')},44)};
 const _auth3=auth;
-auth=function(){_auth3();try{const c2=$('#c2');if(c2&&!$('#c3')){c2.parentElement.insertAdjacentHTML('afterend',cpick('c3','Cor 3','#ffffff'));if($('#pvw'))pv()}}catch(e){}};
+auth=function(){_auth3();try{const c2=$('#c2');if(c2&&!$('#c3')){c2.parentElement.insertAdjacentHTML('afterend',cpick('c3','Cor 3','#ffffff'));
+const cn=$('#cn');if(cn){cn.style.cssText+=';border:2px solid #2f7de1;background:#eaf3ff;color:#0b2a55'}
+const pk=a=>a[Math.floor(Math.random()*a.length)],hx=()=>'#'+[0,0,0].map(()=>Math.floor(Math.random()*256).toString(16).padStart(2,'0')).join('');
+const sv_=(id,v)=>{const e=$('#'+id);if(e)e.value=v};
+try{const sy=pk(SY);sv_('cs',sy);document.querySelectorAll('.sy').forEach(e=>e.classList.toggle('sel',e.title==sy))}catch(e){}
+sv_('c1',hx());sv_('c2',hx());sv_('c3',hx());
+['cf','cp'].forEach(id=>{const e=$('#'+id);if(e&&e.options.length)e.selectedIndex=Math.floor(Math.random()*e.options.length)});
+if($('#pvw'))pv()}}catch(e){}};
 window.rk16Open=function(){if(!lg||!me)return;let h='';try{h=TB.geral()}catch(e){h='<div class=card><p class=mu>Não foi possível montar o rank.</p></div>'}
 modal('rk16',`<div style='max-width:640px;width:100%'><div class=card><div class=row><h2>Rank de todas as temporadas</h2><button class='b s' onclick="$('#rk16').remove()">Fechar</button></div><p class=mu>Classificação geral dos clubes e maiores artilheiros somando todas as temporadas.</p></div>${h}</div>`)};
 document.head.insertAdjacentHTML('beforeend','<style>@keyframes rk16bl{0%,100%{opacity:1}50%{opacity:.2}}.rk16bl{animation:rk16bl .9s infinite}</style>');
-const GVER='v2.018';
+const GVER='v2.020';
 if(!L.g('intro16')){const f16=()=>{if(L.g('intro16')){removeEventListener('pointerdown',f16,true);return}if(!SET.on)return;removeEventListener('pointerdown',f16,true);L.s('intro16','1');try{aCh.volume=vol();aCh.onended=()=>{window.IT16=1;THP=1;aTh.currentTime=0};aCh.play().catch(()=>{})}catch(e){}};addEventListener('pointerdown',f16,true)}
 const lvlUp=(p,n)=>{if(!n||!p||!p.at)return;const t=ovr(p)+n;let k=0;while(ovr(p)<t&&k<60){const i=k%4;p.at[i]=clp(p.at[i]+1);k++}p.o=ovr(p);p.val=valOf(p);p.w=Math.round(p.val/50*.54)};
 const _lv10=lview;
@@ -1081,6 +1088,16 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='
 const _h22=home;home=function(){try{L.s('last16','')}catch(e){}return _h22.apply(this,arguments)};
 const _o22=out;out=function(){try{L.s('last16','')}catch(e){}return _o22.apply(this,arguments)};
 const _bt22=boot;boot=async function(){try{if(me&&!pend&&!isAdm()){const q=JSON.parse(L.g('last16')||'null');if(q&&q.u==me.cpf&&Date.now()-q.t<864e5&&(me.lgs||[]).includes(q.id)){hdr();await openL(q.id);if(lg&&lg.id==q.id&&q.tab&&q.tab!=tab){tab=q.tab;lview()}return}}}catch(e){}return _bt22()};
+/* mudar emblema: confirma e cobra R$ 100 mil em TODAS as ligas do jogador */
+chClub=function(){const n=String(($('#nn')||{}).value||'').trim();if(n.length<3)return msg('Nome muito curto');
+modal('cc16',`<div class=card style='max-width:340px;width:100%;text-align:center'><h2>Mudar o time</h2><p>Você mudará o time para todas as ligas, tem certeza?</p><p class=mu>Serão cobrados R$ 100 mil do caixa de cada liga em que você joga.</p><button class=b onclick=cc16Yes()>Sim</button><button class='b s' onclick="$('#cc16').remove()">Não</button></div>`)};
+window.cc16Yes=async function(){$('#cc16')&&$('#cc16').remove();const c=mine();if(!c||!me)return;const n=String(($('#nn')||{}).value||'').trim();if(n.length<3)return msg('Nome muito curto');
+const cl={n:n.slice(0,15),c1:$('#o1').value,c2:$('#o2').value,p:+$('#op2').value,s:$('#ns').value,f:+$('#of2').value,c3:($('#o3')||{value:'#ffffff'}).value};
+const ids=[...new Set([lg.id,...(me.lgs||[])])],ls=[];
+for(const id of ids){const l=id==lg.id?lg:await ld('leagues',id);if(!l)continue;const m=l.m.find(x=>x.cpf==me.cpf);if(!m)continue;ls.push([l,m])}
+ls.forEach(([l,m])=>{m.cash-=1e5;m.club={...cl}});me.club={...cl};
+await sv('users',me.cpf,me);for(const [l] of ls)if(l!==lg)await sv('leagues',l.id,l);
+await sl();$('#op')&&$('#op').remove();msg('Clube atualizado em todas as ligas');lview()};
 window.spSlot16=()=>{const d=new Date();return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()+'-'+Math.floor(d.getHours()/6)};window.spx16=()=>{const c=mine();return !!c&&c.sx!==spSlot16()};
 /* nível da IA ao preencher a liga + bots sobem de nível a cada temporada */
 window.fillAsk=function(){const e=$('#ail');if(!e)return;e.innerHTML="<p><b>Nível da IA</b></p><button class=b onclick=fill2(0)>Fácil</button> <button class='b s' onclick=fill2(1)>Médio</button> <button class='b s' onclick=fill2(2)>Difícil</button>"};
@@ -1093,7 +1110,7 @@ const _gm12=genMk;genMk=function(c){_gm12(c);try{c.mkt.forEach(p=>{if(p.cl)p.c=R
 const _tm12=TB.mercado;TB.mercado=function(){try{ordMk(mine())}catch(e){}return _tm12()};
 
 /* ---------- 8) painel do administrador: abre qualquer liga sem assumir time, com os cheats ---------- */
-const ADMK=['ligaoff','editranking','atualizar','resetar100','timeedit100','resetacc100','rico100','rico500','rico1000','pobre100','pobre500','pobre1000'];
+const ADMK=['ligafim','changename','ligaoff','editranking','atualizar','resetar100','timeedit100','resetacc100','rico100','rico500','rico1000','pobre100','pobre500','pobre1000'];
 const fresh=async()=>{try{const n=await ld('leagues',lg.id);if(n)lg=n}catch(e){}return lg};
 /* o administrador nunca faz a IA jogar nem fecha rodada ao abrir uma liga */
 const _adv9=adv;adv=function(l){if(isAdm())return 0;return _adv9(l)};
@@ -1132,6 +1149,8 @@ if(!k)return msg('Digite o código');
 if(!ADMK.includes(k))return msg('Código inválido');
 await fresh();
 const t=lg.m[idx];if(!t)return msg('Time não encontrado');
+if(k=='ligafim'){clear();return lf16Open()}
+if(k=='changename'){clear();return cn16Open(idx)}
 if(k=='ligaoff'){clear();return lo16Open()}
 if(k=='editranking'){clear();return er16Open()}
 if(k=='atualizar'){clear();return window.upd16Open()}
@@ -1178,6 +1197,34 @@ if(n%6==0)await new Promise(r=>setTimeout(r,0))}
 l.rs=Date.now();l.admRb=Date.now();
 try{l.m.forEach(c=>c.cpf&&note(c,'O administrador terminou a temporada com resultados automáticos.'))}catch(e){}
 await sl();msg(l.st=='done'?'Liga terminada.':l.season>s0?'Temporada '+s0+' terminada.':'Simulação interrompida.');lview()};
+
+/* ligafim: termina a liga inteira com resultados automáticos */
+window.lf16Open=function(){
+if(lg.st!='run')return msg('A liga não está em andamento');
+modal('lf16',`<div class=card style='max-width:460px;width:100%'><h2>Finalizar a liga</h2><p>Liga <b>${E(lg.nm)}</b>, temporada ${lg.season} de ${lg.ns||5}.</p><p>Todas as rodadas e temporadas que faltam serão jogadas com resultados automáticos até a liga terminar. Não dá para desfazer.</p><p><button class=b onclick=lf16Do()>Confirmar</button><button class='b s' onclick="$('#lf16').remove()">Cancelar</button></p></div>`)};
+window.lf16Do=async function(){
+if(!isAdm()||!lg)return;
+$('#lf16')&&$('#lf16').remove();
+const l=await fresh();if(!l||l.st!='run')return msg('A liga não está em andamento');
+msg('Finalizando a liga…');
+let n=0;
+while(l.st=='run'&&n<20000){
+l.fx.filter(f=>(f.r==l.r||f.r==l.r+1)&&!f.d).forEach(f=>quick(l,f));
+endRound(l);n++;
+if(n%6==0)await new Promise(r=>setTimeout(r,0))}
+l.rs=Date.now();l.admRb=Date.now();
+try{l.m.forEach(c=>c.cpf&&note(c,'O administrador finalizou a liga com resultados automáticos.'))}catch(e){}
+await sl();msg(l.st=='done'?'Liga finalizada.':'Simulação interrompida.');lview()};
+/* changename: troca o nome do time escolhido */
+window.cn16Open=function(i){
+const t=lg.m[i];if(!t)return;
+modal('cn16',`<div class=card style='max-width:360px;width:100%'><h2>Trocar nome do time</h2><p>Atual: <b>${E(t.club.n)}</b></p><label>Novo nome (até 15 letras)<input id=cn16n maxlength=15></label><p><button class=b onclick=cn16Do(${i})>Salvar</button><button class='b s' onclick="$('#cn16').remove()">Cancelar</button></p></div>`)};
+window.cn16Do=async function(i){
+if(!isAdm()||!lg)return;
+const n=String(($('#cn16n')||{}).value||'').trim();if(n.length<1)return msg('Digite o novo nome');
+const l=await fresh();if(!l||!l.m[i])return;
+l.m[i].club.n=n.slice(0,15);l.m[i].adm=Date.now();
+await sl();$('#cn16')&&$('#cn16').remove();msg('Nome alterado');lview()};
 
 /* editranking: edita o Rank Geral (títulos, jogos, vitórias, pontos, SG) e a artilharia acumulada */
 window.er16Open=function(){
