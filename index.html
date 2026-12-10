@@ -793,7 +793,7 @@ endRound(l);ch=1}
 return ch};
 TB.tab=()=>{const td=lg.st=='run'&&topDone(lg),pl=lg.m.flatMap(c=>c.sq.map(p=>({p,c,g:td?(p.g||0):(p.sg||0)}))).filter(x=>x.g>0).sort((a,b)=>b.g-a.g).slice(0,10);return`<div class=card>${tbl(['#','Clube','P','J','V','E','D','SG'],table(lg).map((t,k)=>[k+1,`<span class=row style='justify-content:flex-start;gap:6px'>${shield(t.c.club,18)}${nmc(t.c)}</span>`,`<b>${t.pts}</b>`,t.j,t.v,t.e,t.d,t.gp-t.gc]))}</div><div class=card><b>Artilharia</b>${pl.length?tbl(['#','Jogador','Clube','Gols'],pl.map((x,k)=>[k+1,E(x.p.n),nmc(x.c),x.g])):'<p class=mu>Ainda sem gols.</p>'}</div>`};
 function showRes2(){if(!lg)return;const r=lg.r,g0=lg.gr-lg.r;modal('rsl',`<div class=card style='max-width:560px;width:100%'><div class=row><h2>Resultados</h2><button class='b s' onclick="$('#rsl').remove()">Fechar</button></div><div class=gh>Rodada ${r+1} · ${dstr(rdate(g0+r))}</div>${tbn(lg.fx.filter(f=>f.r==r).map(fxr2))}</div>`)}
-const _lvRes=lview;lview=()=>{_lvRes();if(lg&&me&&lg.st=='run'&&rdone(lg,lg.r)){const k=$('#clk');if(k&&k.parentNode&&!$('#rsb')){const w=document.createElement('span');w.id='clkw';w.style.cssText='display:inline-flex;flex-direction:column;align-items:center;gap:3px';const b=document.createElement('button');b.id='rsb';b.className='b';b.textContent='Resultados';b.onclick=showRes2;k.parentNode.insertBefore(w,k);w.appendChild(b);w.appendChild(k)}}};
+const _lvRes=lview;lview=()=>{_lvRes();if(lg&&me&&lg.st=='run'&&rdone(lg,lg.r)){const k=$('#clk');if(0&&k&&k.parentNode&&!$('#rsb')){const w=document.createElement('span');w.id='clkw';w.style.cssText='display:inline-flex;flex-direction:column;align-items:center;gap:3px';const b=document.createElement('button');b.id='rsb';b.className='b';b.textContent='Resultados';b.onclick=showRes2;k.parentNode.insertBefore(w,k);w.appendChild(b);w.appendChild(k)}}};
 </script>
 <script>
 /* ===== v14: tabela imediata, mando alternado, rodada nova, partida ao vivo ===== */
@@ -1056,7 +1056,7 @@ if($('#pvw'))pv()}}catch(e){}};
 window.rk16Open=function(){if(!lg||!me)return;let h='';try{h=TB.geral()}catch(e){h='<div class=card><p class=mu>Não foi possível montar o rank.</p></div>'}
 modal('rk16',`<div style='max-width:640px;width:100%'><div class=card><div class=row><h2>Rank de todas as temporadas</h2><button class='b s' onclick="$('#rk16').remove()">Fechar</button></div><p class=mu>Classificação geral dos clubes e maiores artilheiros somando todas as temporadas.</p></div>${h}</div>`)};
 document.head.insertAdjacentHTML('beforeend','<style>@keyframes rk16bl{0%,100%{opacity:1}50%{opacity:.2}}.rk16bl{animation:rk16bl .9s infinite}</style>');
-const GVER='v2.028';
+const GVER='v2.029';
 if(!L.g('intro16')){const f16=()=>{if(L.g('intro16')){removeEventListener('pointerdown',f16,true);return}if(!SET.on)return;removeEventListener('pointerdown',f16,true);L.s('intro16','1');try{aCh.volume=vol();aCh.onended=()=>{window.IT16=1;THP=1;aTh.currentTime=0};aCh.play().catch(()=>{})}catch(e){}};addEventListener('pointerdown',f16,true)}
 const lvlUp=(p,n)=>{if(!n||!p||!p.at)return;const t=ovr(p)+n;let k=0;while(ovr(p)<t&&k<60){const i=k%4;p.at[i]=clp(p.at[i]+1);k++}p.o=ovr(p);p.val=valOf(p);p.w=Math.round(p.val/50*.54)};
 const _lv10=lview;
@@ -1110,7 +1110,7 @@ const _gm12=genMk;genMk=function(c){_gm12(c);try{c.mkt.forEach(p=>{if(p.cl)p.c=R
 const _tm12=TB.mercado;TB.mercado=function(){try{ordMk(mine())}catch(e){}return _tm12()};
 
 /* ---------- 8) painel do administrador: abre qualquer liga sem assumir time, com os cheats ---------- */
-const ADMK=['ligafim','changename','ligaoff','editranking','atualizar','resetar100','timeedit100','resetacc100','rico100','rico500','rico1000','pobre100','pobre500','pobre1000'];
+const ADMK=['changetimeliga','ligafim','changename','ligaoff','editranking','atualizar','resetar100','timeedit100','resetacc100','rico100','rico500','rico1000','pobre100','pobre500','pobre1000'];
 const fresh=async()=>{try{const n=await ld('leagues',lg.id);if(n)lg=n}catch(e){}return lg};
 /* o administrador nunca faz a IA jogar nem fecha rodada ao abrir uma liga */
 const _adv9=adv;adv=function(l){if(isAdm())return 0;return _adv9(l)};
@@ -1149,6 +1149,7 @@ if(!k)return msg('Digite o código');
 if(!ADMK.includes(k))return msg('Código inválido');
 await fresh();
 const t=lg.m[idx];if(!t)return msg('Time não encontrado');
+if(k=='changetimeliga'){clear();return ctl16Open(idx)}
 if(k=='ligafim'){clear();return lf16Open()}
 if(k=='changename'){clear();return cn16Open(idx)}
 if(k=='ligaoff'){clear();return lo16Open()}
@@ -1366,7 +1367,31 @@ await sv('leagues',l.id,l);lg=l;
 const url=location.href.split('#')[0].split('?')[0]+'#liga-'+l.id+'-i'+k;
 const r=$('#iv16r');if(r)r.innerHTML=`<p>Link para <b>${E(l.m[i].club.n)}</b>:</p><input readonly value="${url}" onclick="this.select()" style='width:100%'><p><button class=b onclick="iv16Copy('${url}')">Copiar link</button></p><p class=mu>Vale para um único jogador. Se outro link for gerado para o mesmo time, o anterior deixa de valer.</p>`};
 window.iv16Copy=function(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>msg('Link copiado'),()=>prompt('Copie o link:',t))};
-const _op16v=opts;opts=function(){_op16v();try{const d=$('#op');if(!d||!lg||!me||isAdm()||lg.ow!=me.cpf||lg.st!='run')return;const cd=d.querySelector('.card');if(!cd||cd.querySelector('#iv16b'))return;const ps=[...cd.querySelectorAll(':scope>p')],last=ps[ps.length-1],h=`<p><button id=iv16b class='b s' onclick="$('#op').remove();iv16Open()">Convidar</button></p>`;const an=cd.querySelector('#ns16');const lab=an&&an.closest('label'),nx=lab&&lab.nextElementSibling&&lab.nextElementSibling.tagName=='P'?lab.nextElementSibling:lab;if(nx)nx.insertAdjacentHTML('afterend',h);else if(last)last.insertAdjacentHTML('beforebegin',h);else cd.insertAdjacentHTML('beforeend',h)}catch(e){}};
+
+/* ---------- changetimeliga: traz o time de um jogador e põe no lugar do time escolhido ---------- */
+window.ctl16Open=function(i){
+const t=lg.m[i];if(!t)return;
+if(lg.st!='run')return msg('A liga precisa estar em andamento');
+modal('ctl16',`<div class=card style='max-width:420px;width:100%'><h2>Trazer um time para a liga</h2><p>Time que será substituído: <b>${E(t.club.n)}</b>${t.cpf?' ('+E(t.cpf)+')':' (IA)'}.</p><p class=mu>O novo time entra com os pontos, jogos e gols do time substituído, com elenco novo, como se tivesse sido criado agora.</p><label>Login do jogador<input id=ctl16u autocapitalize=none autocomplete=off></label><p><button class=b onclick=ctl16Do(${i})>Trazer</button><button class='b s' onclick="$('#ctl16').remove()">Cancelar</button></p></div>`)};
+window.ctl16Do=async function(i){
+if(!isAdm()||!lg)return;
+const id=norm(($('#ctl16u')||{}).value);if(!id)return msg('Digite o login do jogador');
+if(id==ADM||id==TID)return msg('Esse login não pode entrar na liga');
+const u=await ld('users',id);if(!u||!u.club)return msg('Jogador não encontrado');
+const l=await fresh();if(!l||l.st!='run')return msg('A liga precisa estar em andamento');
+if(l.m.some(c=>c.cpf==id))return msg('Esse jogador já está nessa liga');
+const old=l.m[i];if(!old)return;
+const d={sz:99,st:'open',m:[]};addM(d,u.cpf,u.name,u.club);const nc=d.m[0];
+nc.st=JSON.parse(JSON.stringify(old.st));nc.tot=JSON.parse(JSON.stringify(old.tot||nc.tot));nc.tb=old.tb||0;
+['G','Z','M','A'].forEach(pos=>{const os=old.sq.filter(p=>(p.np||p.p)==pos&&((p.g||0)>0||(p.gt||0)>0)).sort((a,b)=>(b.gt||0)-(a.gt||0)||(b.g||0)-(a.g||0)),ns=nc.sq.filter(p=>(p.np||p.p)==pos).sort((a,b)=>b.o-a.o);if(!ns.length)return;os.forEach((p,k)=>{const q=ns[k%ns.length];q.g=(q.g||0)+(p.g||0);q.gt=(q.gt||0)+(p.gt||0)})});
+nc.adm=Date.now();nc.iaN=0;
+note(nc,`Você entrou na liga no lugar de ${old.club.n}, com a classificação que ele tinha.`);
+if(old.cpf){try{const ou=await ld('users',old.cpf);if(ou){ou.lgs=(ou.lgs||[]).filter(x=>x!=l.id);await sv('users',old.cpf,ou)}}catch(e){}l.bl=(l.bl||[]).concat(old.cpf);if(l.ow==old.cpf){const h=l.m.find((c,k)=>k!=i&&c.cpf);l.ow=h?h.cpf:u.cpf}}
+if(l.bl)l.bl=l.bl.filter(x=>x!=id);
+l.m[i]=nc;l.admRb=Date.now();
+await sl();
+u.lgs=u.lgs||[];if(!u.lgs.includes(l.id))u.lgs.push(l.id);await sv('users',u.cpf,u);
+$('#ctl16')&&$('#ctl16').remove();msg(`${u.cpf} entrou no lugar de ${old.club.n}`);lview()};
 })();
 </script>
 
