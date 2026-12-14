@@ -1057,7 +1057,7 @@ if($('#pvw'))pv()}}catch(e){}};
 window.rk16Open=function(){if(!lg||!me)return;let h='';try{h=TB.geral()}catch(e){h='<div class=card><p class=mu>Não foi possível montar o rank.</p></div>'}
 modal('rk16',`<div style='max-width:640px;width:100%'><div class=card><div class=row><h2>Rank de todas as temporadas</h2><button class='b s' onclick="$('#rk16').remove()">Fechar</button></div><p class=mu>Classificação geral dos clubes e maiores artilheiros somando todas as temporadas.</p></div>${h}</div>`)};
 document.head.insertAdjacentHTML('beforeend','<style>@keyframes rk16bl{0%,100%{opacity:1}50%{opacity:.2}}.rk16bl{animation:rk16bl .9s infinite}</style>');
-const GVER='v2.051';
+const GVER='v2.052';
 if(!L.g('intro16')){const f16=()=>{if(L.g('intro16')){removeEventListener('pointerdown',f16,true);return}if(!SET.on)return;removeEventListener('pointerdown',f16,true);L.s('intro16','1');try{aCh.volume=vol();aCh.onended=()=>{window.IT16=1;THP=1;aTh.currentTime=0};aCh.play().catch(()=>{})}catch(e){}};addEventListener('pointerdown',f16,true)}
 const lvlUp=(p,n)=>{if(!n||!p||!p.at)return;const t=ovr(p)+n;let k=0;while(ovr(p)<t&&k<60){const i=k%4;p.at[i]=clp(p.at[i]+1);k++}p.o=ovr(p);p.val=valOf(p);p.w=Math.round(p.val/50*.54)};
 const _lv10=lview;
@@ -1443,7 +1443,7 @@ try{document.head.insertAdjacentHTML('beforeend',`<style>
 .pn16{display:flex;justify-content:center;gap:2px;overflow:hidden;font-weight:700;font-size:9px}
 .pn16 .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pn16 .q{flex:none;white-space:nowrap}
-.e16{display:block;height:5px;margin:2px auto;width:78%;background:#0006;border-radius:3px;overflow:hidden}
+.e16{display:block;height:5px;margin:2px auto;width:78%;background:#e3e3e3;border-radius:3px;overflow:hidden}
 .e16 i{display:block;height:100%;background:#1f6b3f}.sh16{display:inline-block;width:24px;height:27px;margin-right:6px;vertical-align:middle}.sh16 svg{width:100%;height:100%;display:block}
 .pi16{font-size:8.5px;white-space:nowrap}
 .fld16 .ps16{color:#fff;text-shadow:0 1px 2px #000}
