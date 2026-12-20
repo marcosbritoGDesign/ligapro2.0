@@ -113,7 +113,7 @@ const sl=()=>sv('leagues',lg.id,lg),mine=()=>lg.m.find(c=>c.cpf==me.cpf),link=()
 function cp(){const t=link();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>msg('Link copiado'),()=>prompt('Copie o link:',t))}
 async function fill(){while(lg.m.length<lg.sz)addB(lg);await sl();lview()}
 function lview(){const l=lg;if(l.st=='open'){$('#v').innerHTML=`<button class="b s" onclick=home()>Voltar</button><div class=card><h2>${E(l.nm)}</h2><p>Aguardando clubes: <b>${l.m.length} de ${l.sz}</b>. A liga começa quando completar.</p><button class=b onclick=cp()>Copiar link de convite</button>${l.ow==me.cpf?`<button class="b s" onclick=fillAsk()>Preencher o resto com IA</button><span id=ail></span>`:''}<p>${l.m.map(c=>`<span class=row style="justify-content:flex-start;gap:8px">${shield(c.club,22)}${E(c.club.n)}</span>`).join('')}</p></div>`;return}
-const T=[['calx','Tabela'],['elenco','Elenco'],['tat','Táticas'],['ct','CT'],['enf','Enferm.'],['jogos','Jogos'],['tab','Classif.'],['caixa','Ingresso'],['pat','Caixa'],['geral','Rank Geral']].concat(window.isSaf&&mine()&&isSaf(mine())?[['hist16','Histórico']]:[]);
+const T=[['calx','Tabela'],['elenco','Elenco'],['tat','Táticas'],['ct','CT'],['enf','Enferm.'],['jogos','Jogos'],['tab','Classif.'],['caixa','Estádio'],['pat','Caixa'],['geral','Rank Geral']].concat(window.isSaf&&mine()&&isSaf(mine())?[['hist16','Histórico']]:[]);
 $('#v').innerHTML=`<div class=row><button class="b s" onclick=home()>Voltar</button><span class=mu>${E(l.nm)} · ${l.st=='done'?'Encerrada':`Temporada ${l.season} de ${l.ns||5} · rodada ${l.r+1} de ${2*(l.sz-1)}`}</span></div><div class=tabs>${T.map(t=>`<button class="b ${tab==t[0]?'':'s'}" onclick="tab='${t[0]}';lview()">${t[1]}</button>`).join('')}</div>${TB[tab]()}`}
 const bar=v=>`<span class=en><i style="width:${v}%"></i></span>`,stt=p=>p.i?`<span class=vm>Lesão ${p.i}</span>`:p.s?'<span class=vm>Suspenso</span>':p.y?`<span class=am>${p.y}/3 amarelos</span>`:'Apto';
 const tbl=(h,r)=>`<div class=sc><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
@@ -1064,7 +1064,7 @@ if($('#pvw'))pv()}}catch(e){}};
 window.rk16Open=function(){if(!lg||!me)return;let h='';try{h=TB.geral()}catch(e){h='<div class=card><p class=mu>Não foi possível montar o rank.</p></div>'}
 modal('rk16',`<div style='max-width:640px;width:100%'><div class=card><div class=row><h2>Rank de todas as temporadas</h2><button class='b s' onclick="$('#rk16').remove()">Fechar</button></div><p class=mu>Classificação geral dos clubes e maiores artilheiros somando todas as temporadas.</p></div>${h}</div>`)};
 document.head.insertAdjacentHTML('beforeend','<style>@keyframes rk16bl{0%,100%{opacity:1}50%{opacity:.2}}.rk16bl{animation:rk16bl .9s infinite}</style>');
-const GVER='v2.102';
+const GVER='v2.103';
 if(!L.g('intro16')){const f16=()=>{if(L.g('intro16')){removeEventListener('pointerdown',f16,true);return}if(!SET.on)return;removeEventListener('pointerdown',f16,true);L.s('intro16','1');try{aCh.volume=vol();aCh.onended=()=>{window.IT16=1;THP=1;aTh.currentTime=0};aCh.play().catch(()=>{})}catch(e){}};addEventListener('pointerdown',f16,true)}
 const lvlUp=(p,n)=>{if(!n||!p||!p.at)return;const t=ovr(p)+n;let k=0;while(ovr(p)<t&&k<60){const i=k%4;p.at[i]=clp(p.at[i]+1);k++}p.o=ovr(p);p.val=valOf(p);p.w=Math.round(p.val/50*.54)};
 const _lv10=lview;
