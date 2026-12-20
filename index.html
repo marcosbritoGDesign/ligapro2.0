@@ -1063,7 +1063,7 @@ if($('#pvw'))pv()}}catch(e){}};
 window.rk16Open=function(){if(!lg||!me)return;let h='';try{h=TB.geral()}catch(e){h='<div class=card><p class=mu>Não foi possível montar o rank.</p></div>'}
 modal('rk16',`<div style='max-width:640px;width:100%'><div class=card><div class=row><h2>Rank de todas as temporadas</h2><button class='b s' onclick="$('#rk16').remove()">Fechar</button></div><p class=mu>Classificação geral dos clubes e maiores artilheiros somando todas as temporadas.</p></div>${h}</div>`)};
 document.head.insertAdjacentHTML('beforeend','<style>@keyframes rk16bl{0%,100%{opacity:1}50%{opacity:.2}}.rk16bl{animation:rk16bl .9s infinite}</style>');
-const GVER='v2.088';
+const GVER='v2.091';
 if(!L.g('intro16')){const f16=()=>{if(L.g('intro16')){removeEventListener('pointerdown',f16,true);return}if(!SET.on)return;removeEventListener('pointerdown',f16,true);L.s('intro16','1');try{aCh.volume=vol();aCh.onended=()=>{window.IT16=1;THP=1;aTh.currentTime=0};aCh.play().catch(()=>{})}catch(e){}};addEventListener('pointerdown',f16,true)}
 const lvlUp=(p,n)=>{if(!n||!p||!p.at)return;const t=ovr(p)+n;let k=0;while(ovr(p)<t&&k<60){const i=k%4;p.at[i]=clp(p.at[i]+1);k++}p.o=ovr(p);p.val=valOf(p);p.w=Math.round(p.val/50*.54)};
 const _lv10=lview;
@@ -1521,7 +1521,7 @@ const bs=new Set(bn0.map(p=>p.id));c.bo=(c.bo||[]).filter((id,i,A)=>bs.has(id)&&
 const bn=c.bo.map(id=>c.sq.find(p=>p.id==id));ensNm16(c);
 const rs=bn.map(p=>cel16(c,p,p.nm,SEL==p.id,0)).join('');
 const sp=SEL&&c.sq.find(p=>p.id==SEL);
-return(g?`<div class=card style='border:2px solid var(--y)'><b>${E(g.n)} pede aumento de ${NG.ask}% para renovar por ${NG.m==6?'6 meses':'1 ano'}</b><p><button class=b onclick="neg(${NG.ask})">Aceitar</button>${[10,15,20].map(o=>`<button class='b s' onclick="neg(${o})">Oferecer +${o}%</button>`).join('')}<button class='b s' onclick="NG=null;lview()">Cancelar</button></p></div>`:'')+(okXI2(c)?'':`<div class=card style='border:2px solid var(--r)'><b>${TXT}</b></div>`)+(c.sq.some(p=>p.c<3)?`<div class=card style='border:2px solid var(--y)'><b>Existem contratos a renovar</b></div>`:'')+(c.sq.some(p=>p.rt)?`<div class=card style='border:2px solid var(--y)'><b>👴 Jogador em fase de aposentadoria: ${c.sq.filter(p=>p.rt).map(p=>E(p.n)+' ('+p.rt+(p.rt>1?' rodadas':' rodada')+')').join(', ')}. Ele sai do clube e entra um jovem da base (18 anos).</b></div>`:'')
+return(g?`<div class=card style='border:2px solid var(--y)'><b>${E(g.n)} pede aumento de ${NG.ask}% para renovar por ${NG.m==6?'6 meses':'1 ano'}</b><p><button class=b onclick="neg(${NG.ask})">Aceitar</button>${[10,15,20].map(o=>`<button class='b s' onclick="neg(${o})">Oferecer +${o}%</button>`).join('')}<button class='b s' onclick="NG=null;lview()">Cancelar</button></p></div>`:'')+(okXI2(c)?'':`<div class=card style='border:2px solid var(--r)'><b>${TXT}</b></div>`)+(c.sq.some(p=>p.c<3)?`<div class=card style='border:2px solid var(--y)'><b>Existem contratos a renovar</b></div>`:'')+(c.sq.some(p=>p.rt)?`<div class=card style='border:2px solid var(--y)'><b>👴 Jogador em fase de aposentadoria: ${c.sq.filter(p=>p.rt).map(p=>E(p.n)+' ('+p.rt+(p.rt>1?' rodadas':' rodada')+')').join(', ')}. Ele sai do clube e entra um jovem da base (18 anos).</b></div>`:'')+(window.rtw16?rtw16(c):'')
 +`<div class=card><div class=row><b>${cn(c)}</b><div class=eb16>${sp?`<button class=b onclick="dd16('${sp.id}')">Dados</button>`:''}${sp&&!x.includes(sp.id)&&isSaf(c)?`<button class=b onclick="lk16('${sp.id}')">${sp.lk?'Destravar':'Travar'}</button>`:''}${isSaf(c)?`<button class=b onclick=autoS16()>Auto inteligente</button>`:`<button class=b onclick=autofill()>Auto preencher</button>`}</div></div><p class=mu style='margin:4px 0;${sp?'visibility:hidden':''}'>Toque em um titular e um reserva para trocar</p><div class=el16><div class=rs16>${rs}</div><div class=fld16>${rows}</div></div></div>`
 +`<div class=card><b>Formação</b><p>${Object.keys(FM).map(q=>`<button class='b ${q==fk?'':'s'}' onclick="setFm('${q}')">${q}</button>`).join('')}</p><p class=mu>Defesa ${pc(f[0])} · Meio-campo ${pc(f[1])} · Ataque ${pc(f[2])}</p><p class=mu>${FTX[fk]||''}</p></div>`
 +`<div class=card><b>Comportamento do time</b><div class=bh16 style='margin-top:6px'>${BH.map(b=>`<button class='b ${c.bh==b[0]?'':'s'}' onclick="mine().bh='${b[0]}';sl();lview()">${b[1]}</button>`).join('')}</div></div>`
@@ -1565,13 +1565,13 @@ try{const _es16=window.endSeason;if(typeof _es16=='function'&&typeof applyCalc16
 try{const _lv16=window.lview;if(typeof _lv16=='function'&&typeof HD16!='undefined'){window.lview=lview=function(){const r=_lv16.apply(this,arguments);try{document.querySelectorAll('#v .hd16').forEach(e=>e.remove());const t=document.querySelector('#v .tabs');if(t&&HD16[tab])t.insertAdjacentHTML('afterend',`<img class=hd16 alt='' src='${HD16[tab]}'>`)}catch(e){}return r}}}catch(e){}
 
 /* ---------- aposentadoria ---------- */
-const RTC16={33:.05,34:.2,35:.35,36:.5};
+const RTC16={35:.1,36:.3,37:.5,38:.8};
 window.ret16=function(l){try{l.m.forEach(c=>{const out=[];c.sq.forEach(p=>{if(p.rt){p.rt--;if(p.rt<=0)out.push(p)}});
 out.forEach(p=>{const t=R(22,25);let v=t*2,q=null;for(let i=0;i<10;i++){q=mkP(p.p,v,18,12);if(q.o>=22&&q.o<=25)break;v+=(t-q.o)*2}
 const k=c.sq.indexOf(p);if(k<0)return;c.sq[k]=q;const x=c.xi||[],xi=x.indexOf(p.id);if(xi>=0){x[xi]=q.id;c.xs=c.xs||{};c.xs[q.id]=c.xs[p.id]||p.p}if(c.xs)delete c.xs[p.id];
 ['tr','inf','fg'].forEach(f=>{if(c[f])c[f]=c[f].filter(i=>i!=p.id)});
 const m=`${p.n} se aposentou. Entrou ${q.n} (18 anos, nível ${q.o}) da base`;l.news.push(`${c.club.n}: ${m}`);if(c.cpf)note(c,m)});
-c.sq.forEach(p=>{if(p.rt||p.a<33)return;const ch=p.a>=37?1:RTC16[p.a]||0;if(Math.random()<ch){p.rt=2;p.c=Math.max(p.c,24);if(c.cpf)note(c,`${p.n} (${p.a} anos) pediu aposentadoria e deixa o clube em 2 rodadas`)}})})}catch(e){}};
+c.sq.forEach(p=>{if(p.rt||p.a<35)return;const ch=p.a>=39?1:RTC16[p.a]||0;if(Math.random()<ch){p.rt=2;p.c=Math.max(p.c,24);if(c.cpf)note(c,`${p.n} (${p.a} anos) pediu aposentadoria e deixa o clube em 2 rodadas`)}})})}catch(e){}};
 try{const _sl16=window.sell;window.sell=sell=function(id){const c=mine(),p=c&&c.sq.find(x=>x.id==id);if(p&&p.rt)return msg('Jogador em fase de aposentadoria: não pode ser vendido');
 if(c&&p&&c.sq.length<=18&&p.c<6){const t=R(22,25);let v=t*2,q=null;for(let i=0;i<10;i++){q=mkP(p.p,v,18,12);if(q.o>=22&&q.o<=25)break;v+=(t-q.o)*2}c.sq.push(q);c.xs=c.xs||{};
 const r=_sl16.apply(this,arguments);try{note(c,`${p.n} (contrato com menos de 6 meses) foi vendido e o jovem ${q.n} (18 anos, ${p.p}) subiu da base`)}catch(e){}return r}
@@ -1740,16 +1740,23 @@ try{const _op3=window.opts;window.opts=opts=function(){_op3.apply(this,arguments
 /* histórico */
 try{const _fn=window.fin;window.fin=fin=function(l,m){const r=_fn.apply(this,arguments);try{for(const[x,y,home]of[[m.h,m.a,1],[m.a,m.h,0]]){const c=x.c;if(!(c.cpf&&isSaf(c)))continue;const hc=m.h.c;
 c.hs=(c.hs||[]).concat([{d:rdate(l.gr).toLocaleDateString('pt-BR'),px:hc.px,pb:m.f.att||0,fm:c.fm||'4-4-2',hn:hc.club.n,an:m.a.c.club.n,hg:m.h.g,ag:m.a.g,w:x.g>y.g?1:0,ho:home,o:y.c.club.n}]).slice(-100)}}catch(e){}return r}}catch(e){}
-TB.hist16=function(){const c=mine();if(!isSaf(c))return'<div class=card><p class=mu>Aba exclusiva para quem é SAF.</p></div>';const cnt={},win={},h2={},nm=c.club.n,rows=(c.hs||[]).map(e=>{cnt[e.fm]=(cnt[e.fm]||0)+1;win[e.fm]=(win[e.fm]||0)+(e.w?1:0);
-const ho=e.ho!=null?e.ho:e.hn==nm,op=e.o||(ho?e.an:e.hn),mi=ho?e.hg:e.ag,th=ho?e.ag:e.hg,q=h2[op]||(h2[op]={v:0,e:0,d:0});if(mi>th)q.v++;else if(mi==th)q.e++;else q.d++;const t=q.v+q.e+q.d,pc=k=>Math.round(100*q[k]/t);
-return[e.d,e.px,(e.pb||0).toLocaleString('pt-BR'),`${E(e.fm)} (${Math.round(100*win[e.fm]/cnt[e.fm])}%)`,`${E(e.hn)} <b>${e.hg} x ${e.ag}</b> ${E(e.an)}`,`V${pc('v')}% E${pc('e')}% D${pc('d')}%`]}).reverse();
-return`<div class=card><b>Histórico de jogos</b><span class=mu> Jogos disputados com o SAF ativo. Formação/vit = % de vitórias com aquela formação. % contra = seu retrospecto (vitórias, empates e derrotas) contra aquele adversário, contando este jogo.</span>${rows.length?tbl(['Data','Ingresso','Público','Formação/vit','Resultado do jogo','% contra'],rows):'<p>Nenhum jogo registrado ainda.</p>'}</div>`};
+TB.hist16=function(){const c=mine();if(!isSaf(c))return'<div class=card><p class=mu>Aba exclusiva para quem é SAF.</p></div>';const cnt={},win={},h2={},nm=c.club.n,T3=[0,0,0],rows=(c.hs||[]).map(e=>{cnt[e.fm]=(cnt[e.fm]||0)+1;win[e.fm]=(win[e.fm]||0)+(e.w?1:0);
+const ho=e.ho!=null?e.ho:e.hn==nm,op=e.o||(ho?e.an:e.hn),mi=ho?e.hg:e.ag,th=ho?e.ag:e.hg,q=h2[op]||(h2[op]={v:0,e:0,d:0});if(mi>th){q.v++;T3[0]++}else if(mi==th){q.e++;T3[1]++}else{q.d++;T3[2]++}const t=q.v+q.e+q.d,pc=k=>Math.round(100*q[k]/t);
+return[e.d,ho?e.px:'??',(e.pb||0).toLocaleString('pt-BR'),`${E(e.fm)} (${Math.round(100*win[e.fm]/cnt[e.fm])}%)`,`${E(e.hn)} <b>${e.hg} x ${e.ag}</b> ${E(e.an)}`,`V${pc('v')}% E${pc('e')}% D${pc('d')}%`]}).reverse();
+const tot=T3[0]+T3[1]+T3[2],pcT=i=>Math.round(100*T3[i]/tot);
+return`<div class=card><b>Histórico de jogos</b><span class=mu> Veja o % de vitórias com a tática e quantos % de jogos você já Venceu, Empatou e Perdeu contra aquele oponente</span>${tot?`<p><b>Seu aproveitamento:</b> Vitórias ${pcT(0)}% · Empates ${pcT(1)}% · Derrotas ${pcT(2)}% <span class=mu>(${tot} jogos)</span></p>`:''}${rows.length?tbl(['Data','Ingresso','Público','Formação/vit','Resultado do jogo','% contra'],rows):'<p>Nenhum jogo registrado ainda.</p>'}</div>`};
 
 /* ---------- v2.086: SAF vale para a conta (todas as ligas) ---------- */
 const usrSaf16=async(cpf,fn)=>{try{if(!cpf||cpf==TID)return;const u=(me&&me.cpf==cpf)?me:await ld('users',cpf);if(!u)return;fn(u);await sv('users',cpf,u)}catch(e){}};
 window.saveMe16=()=>{try{if(me&&me.cpf!=TID&&me.cpf!=ADM)sv('users',me.cpf,me)}catch(e){}};
 window.sc16=()=>{const c=lg&&lg.m?mine():null;if(me.sc==null)me.sc=(c&&c.sc)||0;return me.sc};
 try{const _lvA=window.lview;window.lview=lview=function(){try{if(me&&lg&&lg.st&&lg.st!='open'&&me.cpf!=TID&&me.cpf!=ADM){const c=mine();if(c&&(c.saf>Date.now()||me.saf>Date.now())){let ch=false;if(c.saf>(me.saf||0)){me.saf=c.saf;ch=true}if(me.sc==null){me.sc=c.sc||0;ch=true}if(me.saf>(c.saf||0)){c.saf=me.saf;sl()}if(ch)saveMe16()}}}catch(e){}return _lvA.apply(this,arguments)}}catch(e){}
+
+/* ---------- aviso de aposentadoria (35+) ---------- */
+const rtl16=p=>{const ch=p.a>=39?1:RTC16[p.a]||0;return[ch,ch<=.1?'baixa':ch<=.3?'média':ch<=.5?'alta':'muito alta']};
+window.rtw16=function(c){const w=c.sq.filter(p=>!p.rt&&p.a>=35&&p.ck16!=p.a);if(!w.length)return'';
+return`<div class=card style='border:2px solid var(--y)'>${w.map(p=>`<p><b>👴 ${E(p.n)} (${p.a} anos) está pensando em se aposentar, você perderá o passe dele caso ele decida. Chance de acontecer: ${rtl16(p)[1]}.</b> <button class=b onclick="ciente16('${p.id}')">Ciente</button></p>`).join('')}</div>`};
+window.ciente16=function(id){const c=mine(),p=c&&c.sq.find(q=>q.id==id);if(!p)return;p.ck16=p.a;sl();lview()};
 })();
 </script>
 
